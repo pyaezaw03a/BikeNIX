@@ -36,7 +36,7 @@
             <div class="admin-sidebar-foot">
                 <div class="admin-user">
                     <strong>{{ auth()->user()->name }}</strong>
-                    <span>@{{ auth()->user()->username }} · Admin</span>
+                    <span>{{ '@'.auth()->user()->username }} · Admin</span>
                 </div>
                 <a class="btn btn-ghost btn-sm" href="{{ route('home') }}">View Site</a>
                 <form method="POST" action="{{ route('logout') }}">

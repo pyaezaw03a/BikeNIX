@@ -12,8 +12,6 @@
         <nav class="nav-links" data-nav-links>
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
             <a href="{{ route('reviews.index') }}" class="{{ request()->routeIs('reviews.*') ? 'active' : '' }}">Reviews</a>
-            <a href="{{ route('reviews.index', ['category' => 'sport']) }}">Sport</a>
-            <a href="{{ route('reviews.index', ['category' => 'cruiser']) }}">Cruiser</a>
             @auth
                 <a href="{{ route('account') }}">My Garage</a>
                 @if (auth()->user()->isAdmin())

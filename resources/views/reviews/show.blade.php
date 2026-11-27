@@ -6,13 +6,13 @@
 <div class="container page-hero">
     <div class="eyebrow">{{ $review->categoryLabel() }} · {{ $review->brand ?: 'Rider Post' }}</div>
     <h1>{{ $review->bike_name }}</h1>
-    <p class="muted">{{ $review->title }} · by @{{ $review->user->username }} · {{ $review->created_at->format('M j, Y') }}</p>
+    <p class="muted">{{ $review->title }} · by {{ '@'.$review->user->username }} · {{ $review->created_at->format('M j, Y') }}</p>
 </div>
 
 <section class="container detail-layout">
     <div class="stack">
-        <div class="detail-media">
-            <img src="{{ $review->photoUrl() ?: asset('images/hero-bike.svg') }}" alt="{{ $review->bike_name }}" style="max-height:340px;object-fit:contain;">
+        <div class="detail-media media-frame">
+            <img src="{{ $review->displayImage() }}" alt="{{ $review->bike_name }}" loading="lazy">
         </div>
         <div class="panel">
             <h2 style="margin-top:0;font-family:var(--font-display);text-transform:uppercase;">Rider Story</h2>

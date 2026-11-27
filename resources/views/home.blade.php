@@ -31,11 +31,8 @@
         <div class="category-grid">
             @foreach ($categories as $key => $label)
                 <a class="category-card" href="{{ route('reviews.index', ['category' => $key]) }}">
-                    <div class="category-icon" aria-hidden="true">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <circle cx="7" cy="16" r="3"/><circle cx="17" cy="16" r="3"/>
-                            <path d="M7 16h4l2-6h3l2 4h1"/>
-                        </svg>
+                    <div class="category-icon category-icon-img" aria-hidden="true">
+                        <img src="{{ \App\Models\BikeReview::categoryImage($key) }}" alt="">
                     </div>
                     <h3>{{ $label }}</h3>
                 </a>
@@ -85,7 +82,10 @@
         <div class="filters">
             <a class="filter-pill {{ $activeCategory === 'all' ? 'active' : '' }}" href="{{ route('home') }}#top-rides">All</a>
             @foreach ($categories as $key => $label)
-                <a class="filter-pill {{ $activeCategory === $key ? 'active' : '' }}" href="{{ route('home', ['category' => $key]) }}#top-rides">{{ $label }}</a>
+                <a class="filter-pill filter-pill-cat {{ $activeCategory === $key ? 'active' : '' }}" href="{{ route('home', ['category' => $key]) }}#top-rides">
+                    <img src="{{ \App\Models\BikeReview::categoryImage($key) }}" alt="">
+                    {{ $label }}
+                </a>
             @endforeach
         </div>
 

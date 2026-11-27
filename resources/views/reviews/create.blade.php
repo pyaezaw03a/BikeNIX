@@ -57,6 +57,7 @@
             <div class="field">
                 <label for="photo">Bike Photo (optional)</label>
                 <input id="photo" type="file" name="photo" accept="image/*">
+                <p class="muted" style="margin:.4rem 0 0;font-size:.82rem;">Any photo size or orientation is fine — cards auto-crop to a matching banner.</p>
             </div>
 
             <div style="display:flex;gap:.7rem;flex-wrap:wrap;">

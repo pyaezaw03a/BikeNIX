@@ -35,7 +35,7 @@
                 @forelse ($accounts as $account)
                     <tr>
                         <td>{{ $account->name }}</td>
-                        <td>@{{ $account->username }}</td>
+                            <td>{{ '@'.$account->username }}</td>
                         <td>{{ $account->email }}</td>
                         <td>
                             <span class="status {{ $account->role === 'admin' ? 'status-published' : 'status-under_review' }}">

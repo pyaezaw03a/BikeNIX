@@ -7,7 +7,7 @@
     <div>
         <div class="eyebrow">My Garage</div>
         <h1>{{ auth()->user()->name }}</h1>
-        <p class="muted">@{{ auth()->user()->username }} · your submitted bike reviews</p>
+        <p class="muted">{{ '@'.auth()->user()->username }} · your submitted bike reviews</p>
     </div>
     <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
         <a class="btn btn-primary" href="{{ route('reviews.create') }}">Post Your Bike</a>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620">
+  <defs>
+    <linearGradient id="dirtRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff2626"/>
+      <stop offset="1" stop-color="#b90000"/>
+    </linearGradient>
+  </defs>
+  <!-- Transparent background, dirt bike vector logo -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Knobby wheels -->
+    <circle cx="250" cy="455" r="112" fill="#080808" stroke="#f5f5f5" stroke-width="15"/>
+    <circle cx="250" cy="455" r="44" fill="#e60000"/>
+    <circle cx="750" cy="455" r="112" fill="#080808" stroke="#f5f5f5" stroke-width="15"/>
+    <circle cx="750" cy="455" r="44" fill="#e60000"/>
+    <!-- Tire tread blocks -->
+    <g stroke="#f5f5f5" stroke-width="9">
+      <path d="M250 333 V352 M250 558 V577 M128 455 H147 M353 455 H372"/>
+      <path d="M164 369 L179 384 M321 526 L336 541 M164 541 L179 526 M321 384 L336 369"/>
+      <path d="M750 333 V352 M750 558 V577 M628 455 H647 M853 455 H872"/>
+      <path d="M664 369 L679 384 M821 526 L836 541 M664 541 L679 526 M821 384 L836 369"/>
+    </g>
+    <!-- Rear fender -->
+    <path d="M150 360 Q195 285 260 295 Q330 305 360 375"
+          fill="none" stroke="#f5f5f5" stroke-width="9"/>
+    <path d="M165 355 Q205 310 260 315 Q315 320 345 375"
+          fill="none" stroke="#e60000" stroke-width="24"/>
+    <!-- Seat -->
+    <path d="M280 285 L405 270 L465 295 L420 325 L310 325 Z"
+          fill="#111" stroke="#f5f5f5" stroke-width="8"/>
+    <!-- Tank -->
+    <path d="M405 300 L470 245 L565 260 L615 315 L580 360
+             L490 375 L410 350 Z"
+          fill="url(#dirtRed)" stroke="#f5f5f5" stroke-width="8"/>
+    <path d="M475 260 L555 270 L595 310 L535 330 L450 320 Z" fill="#e60000"/>
+    <!-- Side number plate -->
+    <path d="M330 325 L410 330 L390 395 L320 390 Z"
+          fill="#fff" stroke="#f5f5f5" stroke-width="7"/>
+    <path d="M345 342 L390 345 L375 378 L335 375 Z" fill="#e60000"/>
+    <!-- Frame and engine -->
+    <path d="M385 350 L465 430 L565 430 L620 360" fill="none" stroke="#f5f5f5" stroke-width="12"/>
+    <path d="M440 370 L535 365 L590 420 L560 470 L465 465 L415 420 Z"
+          fill="#111" stroke="#f5f5f5" stroke-width="8"/>
+    <circle cx="510" cy="420" r="42" fill="#090909" stroke="#f5f5f5" stroke-width="8"/>
+    <circle cx="510" cy="420" r="20" fill="#e60000"/>
+    <!-- Exhaust -->
+    <path d="M390 420 L340 455 L305 455" fill="none" stroke="#f5f5f5" stroke-width="15"/>
+    <path d="M390 430 L345 465 L305 465" fill="none" stroke="#111" stroke-width="9"/>
+    <!-- Front forks -->
+    <path d="M650 300 L720 455 M680 295 L750 455" fill="none" stroke="#f5f5f5" stroke-width="13"/>
+    <!-- Front mudguard -->
+    <path d="M665 365 Q725 315 790 370" fill="none" stroke="#f5f5f5" stroke-width="9"/>
+    <path d="M680 365 Q725 335 780 370" fill="none" stroke="#e60000" stroke-width="22"/>
+    <!-- Handlebars -->
+    <path d="M630 255 L700 225 L780 235" fill="none" stroke="#f5f5f5" stroke-width="12"/>
+    <path d="M700 225 L735 180" fill="none" stroke="#f5f5f5" stroke-width="10"/>
+    <ellipse cx="770" cy="170" rx="39" ry="22" transform="rotate(-12 770 170)"
+             fill="#111" stroke="#f5f5f5" stroke-width="7"/>
+    <rect x="615" y="245" width="80" height="25" rx="12" fill="#111" stroke="#f5f5f5" stroke-width="5"/>
+    <!-- Front number plate / headlight -->
+    <path d="M665 280 L735 275 L755 315 L700 335 L660 315 Z"
+          fill="#fff" stroke="#f5f5f5" stroke-width="6"/>
+    <path d="M680 290 L730 290 L735 310 L700 320 Z" fill="#e60000"/>
+    <!-- Racing stripes -->
+    <path d="M450 335 L550 340 L615 365" fill="none" stroke="#fff" stroke-width="10"/>
+    <path d="M200 350 L250 350" fill="none" stroke="#ffbaba" stroke-width="8"/>
+  </g>
+</svg>

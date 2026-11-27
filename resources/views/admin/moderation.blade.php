@@ -16,7 +16,7 @@
                     <div>
                         <h2>{{ $review->bike_name }}</h2>
                         <p class="muted" style="margin:0;">
-                            {{ $review->title }} · @{{ $review->user->username }} · {{ $review->categoryLabel() }} · {{ $review->created_at->diffForHumans() }}
+                            {{ $review->title }} · {{ '@'.$review->user->username }} · {{ $review->categoryLabel() }} · {{ $review->created_at->diffForHumans() }}
                         </p>
                     </div>
                     <div class="moderation-actions">
@@ -46,7 +46,9 @@
                 <p style="margin:1rem 0 0;white-space:pre-line;">{{ \Illuminate\Support\Str::limit($review->body, 360) }}</p>
 
                 @if ($review->photoUrl())
-                    <img class="moderation-photo" src="{{ $review->photoUrl() }}" alt="{{ $review->bike_name }}">
+                    <div class="moderation-photo media-frame">
+                        <img src="{{ $review->photoUrl() }}" alt="{{ $review->bike_name }}" loading="lazy">
+                    </div>
                 @endif
             </article>
         @endforeach

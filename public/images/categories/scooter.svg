@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620">
+  <defs>
+    <linearGradient id="bodyRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff2020"/>
+      <stop offset="1" stop-color="#c90000"/>
+    </linearGradient>
+  </defs>
+  <!-- Transparent background, clean scalable scooter mark -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Wheels -->
+    <circle cx="255" cy="455" r="104" fill="#080808" stroke="#f5f5f5" stroke-width="16"/>
+    <circle cx="255" cy="455" r="40" fill="#e60000"/>
+    <circle cx="755" cy="455" r="104" fill="#080808" stroke="#f5f5f5" stroke-width="16"/>
+    <circle cx="755" cy="455" r="40" fill="#e60000"/>
+    <!-- Rear body and seat -->
+    <path d="M175 340 L255 310 L390 310 L420 345 L385 385 L330 390 L300 365 L205 365 Z"
+          fill="#101010" stroke="#f4f4f4" stroke-width="8"/>
+    <path d="M225 315 L365 315 L395 340 L280 345 L230 335 Z" fill="#e60000"/>
+    <path d="M315 285 Q390 265 470 285 L500 305 L420 320 L335 315 Z"
+          fill="#090909" stroke="#f4f4f4" stroke-width="8"/>
+    <!-- Main scooter body / floorboard -->
+    <path d="M360 365 L455 365 L510 410 L640 410 L670 440 L665 475
+             L520 475 L430 455 L355 430 L315 405 Z"
+          fill="url(#bodyRed)" stroke="#f5f5f5" stroke-width="8"/>
+    <path d="M410 375 L470 375 L520 415 L635 415 L650 438 L520 438 L450 420 Z"
+          fill="#e60000"/>
+    <!-- Front leg shield -->
+    <path d="M585 245 L680 250 L720 300 L715 350 L680 390
+             L640 405 L610 375 L630 330 L610 300 Z"
+          fill="url(#bodyRed)" stroke="#f5f5f5" stroke-width="8"/>
+    <path d="M625 260 L675 265 L705 300 L690 335 L655 350 L640 320 Z" fill="#e60000"/>
+    <!-- Front fork and mudguard -->
+    <path d="M700 335 L735 435" fill="none" stroke="#f5f5f5" stroke-width="14"/>
+    <path d="M680 375 Q755 335 825 385" fill="none" stroke="#e60000" stroke-width="24"/>
+    <path d="M680 375 Q755 335 825 385" fill="none" stroke="#f5f5f5" stroke-width="7"/>
+    <!-- Handlebar and mirror -->
+    <path d="M650 245 L715 210 L790 220" fill="none" stroke="#f5f5f5" stroke-width="12"/>
+    <path d="M715 210 L740 165" fill="none" stroke="#f5f5f5" stroke-width="10"/>
+    <ellipse cx="755" cy="150" rx="37" ry="23" transform="rotate(-18 755 150)"
+             fill="#111" stroke="#f5f5f5" stroke-width="8"/>
+    <rect x="630" y="230" width="75" height="24" rx="12" fill="#151515" stroke="#f5f5f5" stroke-width="5"/>
+    <!-- Headlight -->
+    <path d="M680 292 Q720 282 738 305 L728 330 Q695 330 680 315 Z"
+          fill="#fff" stroke="#f5f5f5" stroke-width="5"/>
+    <!-- Rear light -->
+    <rect x="175" y="340" width="42" height="22" rx="8" fill="#e60000" stroke="#f5f5f5" stroke-width="5"/>
+    <!-- Floorboard accent -->
+    <path d="M395 435 L520 455 L615 455" fill="none" stroke="#fff" stroke-width="9"/>
+    <!-- Small engine detail -->
+    <circle cx="470" cy="420" r="35" fill="#111" stroke="#f5f5f5" stroke-width="8"/>
+    <circle cx="470" cy="420" r="13" fill="#e60000"/>
+  </g>
+</svg>

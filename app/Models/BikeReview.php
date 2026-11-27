@@ -93,9 +93,23 @@ class BikeReview extends Model
         return self::CATEGORIES[$this->category] ?? ucfirst($this->category);
     }
 
+    public static function categoryImage(string $category): string
+    {
+        $file = array_key_exists($category, self::CATEGORIES)
+            ? "images/categories/{$category}.svg"
+            : 'images/bikenix-logo.svg';
+
+        return asset($file);
+    }
+
     public function photoUrl(): ?string
     {
         return $this->photo_path ? asset('storage/'.$this->photo_path) : null;
+    }
+
+    public function displayImage(): string
+    {
+        return $this->photoUrl() ?: self::categoryImage($this->category);
     }
 
     public function formattedPrice(): string

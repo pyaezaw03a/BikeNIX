@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620">
+  <defs>
+    <linearGradient id="cruiserRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff2222"/>
+      <stop offset="1" stop-color="#b90000"/>
+    </linearGradient>
+  </defs>
+  <!-- Transparent background, cruiser motorcycle vector mark -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Wide wheels -->
+    <circle cx="250" cy="465" r="112" fill="#080808" stroke="#f5f5f5" stroke-width="17"/>
+    <circle cx="250" cy="465" r="42" fill="#e60000"/>
+    <circle cx="750" cy="465" r="112" fill="#080808" stroke="#f5f5f5" stroke-width="17"/>
+    <circle cx="750" cy="465" r="42" fill="#e60000"/>
+    <!-- Rear fender -->
+    <path d="M145 440 Q160 330 250 315 Q340 320 355 410"
+          fill="none" stroke="#f5f5f5" stroke-width="10"/>
+    <path d="M155 438 Q175 350 250 340 Q325 345 345 415"
+          fill="none" stroke="#e60000" stroke-width="24"/>
+    <!-- Low seat -->
+    <path d="M300 310 Q390 285 470 305 L500 330 L425 345 L320 340 Z"
+          fill="#090909" stroke="#f5f5f5" stroke-width="8"/>
+    <!-- Cruiser tank -->
+    <path d="M420 315 Q465 260 565 270 L625 315 L615 365
+             L525 390 L430 375 L385 345 Z"
+          fill="url(#cruiserRed)" stroke="#f5f5f5" stroke-width="8"/>
+    <path d="M475 280 Q550 275 590 310 L550 335 L455 330 Z" fill="#e60000"/>
+    <!-- Long low frame -->
+    <path d="M340 355 L430 390 L560 395 L645 375 L690 420
+             L650 450 L480 450 L365 425 Z"
+          fill="#b90000" stroke="#f5f5f5" stroke-width="8"/>
+    <!-- Engine block -->
+    <path d="M455 380 L540 375 L600 420 L575 465 L480 465 L435 425 Z"
+          fill="#111" stroke="#f5f5f5" stroke-width="8"/>
+    <circle cx="515" cy="420" r="45" fill="#090909" stroke="#f5f5f5" stroke-width="8"/>
+    <circle cx="515" cy="420" r="20" fill="#e60000"/>
+    <path d="M470 390 L550 390 M470 405 L550 405 M470 435 L550 435"
+          fill="none" stroke="#e60000" stroke-width="8"/>
+    <!-- Long exhaust pipes -->
+    <path d="M430 435 L355 465 L305 465" fill="none" stroke="#f5f5f5" stroke-width="16"/>
+    <path d="M435 445 L360 475 L305 475" fill="none" stroke="#111" stroke-width="10"/>
+    <path d="M580 445 L650 475 L705 475" fill="none" stroke="#f5f5f5" stroke-width="16"/>
+    <path d="M585 455 L650 485 L705 485" fill="none" stroke="#111" stroke-width="10"/>
+    <!-- Front fender -->
+    <path d="M665 420 Q700 335 750 335 Q805 345 835 425"
+          fill="none" stroke="#f5f5f5" stroke-width="10"/>
+    <path d="M680 420 Q710 355 750 355 Q795 360 820 425"
+          fill="none" stroke="#e60000" stroke-width="24"/>
+    <!-- Front fork -->
+    <path d="M675 330 L730 455 M705 325 L760 455" fill="none" stroke="#f5f5f5" stroke-width="13"/>
+    <!-- High handlebars -->
+    <path d="M635 300 L655 235 L720 225 L790 245" fill="none" stroke="#f5f5f5" stroke-width="13"/>
+    <path d="M720 225 L750 175" fill="none" stroke="#f5f5f5" stroke-width="10"/>
+    <ellipse cx="780" cy="165" rx="40" ry="22" transform="rotate(-12 780 165)"
+             fill="#111" stroke="#f5f5f5" stroke-width="8"/>
+    <rect x="610" y="285" width="80" height="27" rx="13" fill="#111" stroke="#f5f5f5" stroke-width="5"/>
+    <!-- Round headlamp -->
+    <circle cx="665" cy="325" r="38" fill="#fff" stroke="#f5f5f5" stroke-width="8"/>
+    <circle cx="665" cy="325" r="24" fill="#e60000"/>
+    <!-- Small tail lamp -->
+    <rect x="145" y="390" width="40" height="22" rx="7" fill="#e60000" stroke="#f5f5f5" stroke-width="5"/>
+    <!-- Front accent -->
+    <path d="M585 310 L615 345 L600 365" fill="none" stroke="#fff" stroke-width="10"/>
+  </g>
+</svg>

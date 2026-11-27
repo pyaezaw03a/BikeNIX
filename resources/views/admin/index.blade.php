@@ -61,7 +61,7 @@
                             <strong>{{ $review->bike_name }}</strong>
                             <div class="muted" style="font-size:.82rem;">{{ $review->title }}</div>
                         </td>
-                        <td>@{{ $review->user->username }}</td>
+                            <td>{{ '@'.$review->user->username }}</td>
                         <td>{{ $review->categoryLabel() }}</td>
                         <td><span class="status status-{{ $review->status }}">{{ str_replace('_', ' ', $review->status) }}</span></td>
                         <td>{{ $review->created_at->format('M j, Y') }}</td>

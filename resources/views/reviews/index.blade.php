@@ -22,7 +22,10 @@
         <div class="filters">
             <a class="filter-pill {{ $activeCategory === 'all' ? 'active' : '' }}" href="{{ route('reviews.index', ['q' => $q]) }}">All</a>
             @foreach ($categories as $key => $label)
-                <a class="filter-pill {{ $activeCategory === $key ? 'active' : '' }}" href="{{ route('reviews.index', ['category' => $key, 'q' => $q]) }}">{{ $label }}</a>
+                <a class="filter-pill filter-pill-cat {{ $activeCategory === $key ? 'active' : '' }}" href="{{ route('reviews.index', ['category' => $key, 'q' => $q]) }}">
+                    <img src="{{ \App\Models\BikeReview::categoryImage($key) }}" alt="">
+                    {{ $label }}
+                </a>
             @endforeach
         </div>
 
