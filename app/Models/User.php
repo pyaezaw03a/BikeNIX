@@ -59,4 +59,9 @@ class User extends Authenticatable
     {
         return $this->favorites()->where('bike_review_id', $review->id)->exists();
     }
+
+    public function bikeStories(): HasMany
+    {
+        return $this->hasMany(BikeStory::class);
+    }
 }

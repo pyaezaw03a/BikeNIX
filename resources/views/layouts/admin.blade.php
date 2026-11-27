@@ -29,6 +29,7 @@
                     @endif
                 </a>
                 <a href="{{ route('admin.reviews') }}" class="{{ request()->routeIs('admin.reviews') ? 'active' : '' }}">All Reviews</a>
+                <a href="{{ route('admin.stories') }}" class="{{ request()->routeIs('admin.stories*') ? 'active' : '' }}">Stories</a>
                 <a href="{{ route('admin.accounts') }}" class="{{ request()->routeIs('admin.accounts*') ? 'active' : '' }}">Accounts</a>
                 <a href="{{ route('admin.newsletter') }}" class="{{ request()->routeIs('admin.newsletter') ? 'active' : '' }}">Newsletter</a>
             </nav>

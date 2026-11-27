@@ -35,6 +35,16 @@
         <div class="muted">Newsletter</div>
         <a href="{{ route('admin.newsletter') }}">View list →</a>
     </div>
+    <div class="admin-stat">
+        <strong>{{ $storiesLive }}</strong>
+        <div class="muted">Live stories</div>
+        <a href="{{ route('admin.stories', ['status' => 'live']) }}">Manage →</a>
+    </div>
+    <div class="admin-stat">
+        <strong>{{ $storiesDown }}</strong>
+        <div class="muted">Taken down</div>
+        <a href="{{ route('admin.stories', ['status' => 'taken_down']) }}">Review →</a>
+    </div>
 </div>
 
 <div class="admin-panel">

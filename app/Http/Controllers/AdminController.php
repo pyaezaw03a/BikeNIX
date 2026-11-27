@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BikeReview;
+use App\Models\BikeStory;
 use App\Models\NewsletterSubscriber;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -22,6 +23,8 @@ class AdminController extends Controller
             'users' => User::where('role', 'user')->count(),
             'admins' => User::where('role', 'admin')->count(),
             'subscribers' => NewsletterSubscriber::count(),
+            'storiesLive' => BikeStory::where('status', 'live')->count(),
+            'storiesDown' => BikeStory::where('status', 'taken_down')->count(),
             'latest' => BikeReview::with('user')->latest()->take(8)->get(),
             'pendingCount' => BikeReview::where('status', 'under_review')->count(),
         ]);
@@ -161,5 +164,34 @@ class AdminController extends Controller
             'subscribers' => NewsletterSubscriber::latest()->paginate(30),
             'pendingCount' => BikeReview::where('status', 'under_review')->count(),
         ]);
+    }
+
+    public function stories(Request $request): View
+    {
+        $status = $request->string('status')->toString();
+
+        $query = BikeStory::with('user')->latest();
+        if (in_array($status, ['live', 'taken_down'], true)) {
+            $query->where('status', $status);
+        }
+
+        return view('admin.stories', [
+            'stories' => $query->paginate(20)->withQueryString(),
+            'status' => $status,
+            'pendingCount' => BikeReview::where('status', 'under_review')->count(),
+        ]);
+    }
+
+    public function updateStoryStatus(Request $request, BikeStory $story): RedirectResponse
+    {
+        $data = $request->validate([
+            'status' => ['required', 'in:live,taken_down'],
+        ]);
+
+        $story->update(['status' => $data['status']]);
+
+        $label = $data['status'] === 'taken_down' ? 'taken down' : 'restored to live';
+
+        return back()->with('success', 'Story '.$label.'.');
     }
 }

@@ -170,7 +170,8 @@ class BikeReviewController extends Controller
     {
         $reviews = BikeReview::where('user_id', $request->user()->id)->latest()->get();
         $favorites = $request->user()->favoriteBikes()->published()->latest('favorites.created_at')->take(6)->get();
+        $stories = $request->user()->bikeStories()->latest()->get();
 
-        return view('account', compact('reviews', 'favorites'));
+        return view('account', compact('reviews', 'favorites', 'stories'));
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BikeReview;
+use App\Models\BikeStory;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\View\View;
@@ -30,6 +31,7 @@ class HomeController extends Controller
         $reviews = $reviewsQuery->take(6)->get();
 
         $publishedCount = BikeReview::published()->count();
+        $storyCount = BikeStory::live()->count();
         $motorcyclesTracked = BikeReview::published()
             ->selectRaw('COUNT(DISTINCT LOWER(bike_name)) as aggregate')
             ->value('aggregate') ?? 0;
@@ -51,7 +53,7 @@ class HomeController extends Controller
             'categories' => BikeReview::CATEGORIES,
             'stats' => [
                 'years' => $years,
-                'stories' => $publishedCount,
+                'stories' => max($storyCount, $publishedCount),
                 'motorcycles' => (int) $motorcyclesTracked,
             ],
         ]);

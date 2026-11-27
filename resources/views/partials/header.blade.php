@@ -14,9 +14,9 @@
             <a href="{{ route('bikes.index') }}" class="{{ request()->routeIs('bikes.*') || request()->routeIs('reviews.index') ? 'active' : '' }}">Bikes</a>
             <a href="{{ route('reviews.index') }}" class="{{ request()->routeIs('reviews.show') ? 'active' : '' }}">Reviews</a>
             <a href="{{ route('compare.index') }}" class="{{ request()->routeIs('compare.*') ? 'active' : '' }}">Compare</a>
+            <a href="{{ route('stories.index') }}" class="{{ request()->routeIs('stories.*') ? 'active' : '' }}">Stories</a>
             @auth
-                <a href="{{ route('favorites.index') }}" class="{{ request()->routeIs('favorites.*') ? 'active' : '' }}">Favorites</a>
-                <a href="{{ route('account') }}" class="{{ request()->routeIs('account') ? 'active' : '' }}">My Garage</a>
+                <a href="{{ route('account') }}" class="{{ request()->routeIs('account') || request()->routeIs('favorites.*') ? 'active' : '' }}">My Garage</a>
                 @if (auth()->user()->isAdmin())
                     <a href="{{ route('admin.index') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">Admin</a>
                 @endif
