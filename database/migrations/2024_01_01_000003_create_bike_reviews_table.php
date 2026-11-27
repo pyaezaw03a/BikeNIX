@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('bike_name');
             $table->string('slug')->unique();
             $table->string('brand')->nullable();
-            $table->string('category', 64); // scooter | sport | cruiser | dirt
+            $table->string('category', 64); // scooter | sport | cruiser | dirt | bicycle
             $table->unsignedInteger('year')->nullable();
             $table->unsignedInteger('engine_cc')->nullable();
             $table->unsignedInteger('weight_kg')->nullable();

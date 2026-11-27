@@ -225,7 +225,7 @@ button, input, select, textarea { font: inherit; }
 
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 1rem;
 }
 .category-card {
@@ -381,10 +381,26 @@ button, input, select, textarea { font: inherit; }
   color: white;
   box-shadow: 0 10px 28px rgba(225, 6, 0, 0.35);
 }
-.bike-card-cta {
-  width: 100%;
+.bike-card-actions {
   margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+.bike-card-actions form { margin: 0; }
+.bike-card-cta {
+  flex: 1 1 auto;
+  min-width: 110px;
   transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.explore-filters { margin-bottom: 0.4rem; }
+.compare-picker { margin-bottom: 0; }
+.compare-table th { min-width: 180px; vertical-align: top; }
+.compare-thumb {
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  border: 1px solid var(--line);
 }
 /* Shared photo frame: same box for portrait, landscape, or any upload */
 .media-frame {

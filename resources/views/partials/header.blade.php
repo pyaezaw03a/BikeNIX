@@ -11,11 +11,14 @@
 
         <nav class="nav-links" data-nav-links>
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
-            <a href="{{ route('reviews.index') }}" class="{{ request()->routeIs('reviews.*') ? 'active' : '' }}">Reviews</a>
+            <a href="{{ route('bikes.index') }}" class="{{ request()->routeIs('bikes.*') || request()->routeIs('reviews.index') ? 'active' : '' }}">Bikes</a>
+            <a href="{{ route('reviews.index') }}" class="{{ request()->routeIs('reviews.show') ? 'active' : '' }}">Reviews</a>
+            <a href="{{ route('compare.index') }}" class="{{ request()->routeIs('compare.*') ? 'active' : '' }}">Compare</a>
             @auth
-                <a href="{{ route('account') }}">My Garage</a>
+                <a href="{{ route('favorites.index') }}" class="{{ request()->routeIs('favorites.*') ? 'active' : '' }}">Favorites</a>
+                <a href="{{ route('account') }}" class="{{ request()->routeIs('account') ? 'active' : '' }}">My Garage</a>
                 @if (auth()->user()->isAdmin())
-                    <a href="{{ route('admin.index') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">Admin Panel</a>
+                    <a href="{{ route('admin.index') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">Admin</a>
                 @endif
             @endauth
         </nav>
@@ -23,7 +26,7 @@
         <div class="nav-actions">
             @auth
                 <a class="btn btn-ghost btn-sm hide-sm" href="{{ route('account') }}">{{ '@'.auth()->user()->username }}</a>
-                <a class="btn btn-primary btn-sm" href="{{ route('reviews.create') }}">Post Your Bike</a>
+                <a class="btn btn-primary btn-sm" href="{{ route('reviews.create') }}">Post Review</a>
             @else
                 <a class="btn btn-ghost btn-sm hide-sm" href="{{ route('login') }}">Log in</a>
                 <a class="btn btn-primary btn-sm" href="{{ route('register') }}">Join / Post</a>

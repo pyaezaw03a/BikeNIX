@@ -13,6 +13,7 @@ class BikeReview extends Model
         'sport' => 'Sport Bike',
         'cruiser' => 'Cruiser',
         'dirt' => 'Dirt Bike',
+        'bicycle' => 'Bicycle',
     ];
 
     public const STATUSES = [

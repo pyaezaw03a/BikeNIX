@@ -7,7 +7,7 @@
                 </span>
                 BikeNix
             </div>
-            <p style="margin:0;color:rgba(255,255,255,.85);font-size:.92rem;">Rider-powered motorbike reviews. Post your bike. Share the ride.</p>
+            <p style="margin:0;color:rgba(255,255,255,.85);font-size:.92rem;">Rider-powered bike reviews — motorcycles, scooters, and bicycles. Post your ride.</p>
             <div class="socials">
                 <a href="#" aria-label="Facebook">Fb</a>
                 <a href="#" aria-label="Instagram">Ig</a>
@@ -29,10 +29,11 @@
             <a href="{{ route('account') }}">My Garage</a>
         </div>
         <div class="footer-col">
-            <h4>Supports</h4>
-            <a href="{{ route('reviews.index') }}">Browse Bikes</a>
-            <a href="{{ route('reviews.index', ['category' => 'dirt']) }}">Dirt Bikes</a>
-            <a href="{{ route('reviews.index', ['category' => 'scooter']) }}">Scooters</a>
+            <h4>Categories</h4>
+            <a href="{{ route('reviews.index') }}">Browse All</a>
+            @foreach (\App\Models\BikeReview::CATEGORIES as $key => $label)
+                <a href="{{ route('reviews.index', ['category' => $key]) }}">{{ $label }}</a>
+            @endforeach
         </div>
         <div class="footer-col">
             <h4>Contact</h4>

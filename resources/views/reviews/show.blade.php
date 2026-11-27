@@ -7,6 +7,18 @@
     <div class="eyebrow">{{ $review->categoryLabel() }} · {{ $review->brand ?: 'Rider Post' }}</div>
     <h1>{{ $review->bike_name }}</h1>
     <p class="muted">{{ $review->title }} · by {{ '@'.$review->user->username }} · {{ $review->created_at->format('M j, Y') }}</p>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;">
+        <a class="btn btn-primary btn-sm" href="{{ route('compare.add', $review) }}">Compare</a>
+        @auth
+            <form method="POST" action="{{ route('favorites.toggle', $review) }}">
+                @csrf
+                <button class="btn btn-ghost btn-sm" type="submit">{{ $isFavorited ? 'Remove Favorite' : 'Save to Favorites' }}</button>
+            </form>
+        @else
+            <a class="btn btn-ghost btn-sm" href="{{ route('login') }}">Log in to save</a>
+        @endauth
+        <a class="btn btn-ghost btn-sm" href="{{ route('reviews.index', ['category' => $review->category]) }}">More {{ $review->categoryLabel() }}s</a>
+    </div>
 </div>
 
 <section class="container detail-layout">

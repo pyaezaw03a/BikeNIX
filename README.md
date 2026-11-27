@@ -7,7 +7,7 @@ Laravel + PHP + MySQL community platform where riders post reviews about their m
 - Home hero, category explorer, top rides grid, newsletter, footer
 - Auth (register / login) with rider accounts
 - **Post Your Bike** form: specs (cc, HP, torque, weight, top speed, mileage, year, price), ratings, pros/cons, photo upload
-- Public review browse/filter by Scooter, Sport, Cruiser, Dirt
+- Public review browse/filter by Scooter, Sport, Cruiser, Dirt, Bicycle
 - Rider garage (My Garage) with submission status
 - Admin moderation queue (publish / reject)
 

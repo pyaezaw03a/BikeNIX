@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620">
+<defs><linearGradient id="bikeRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2525"/><stop offset="1" stop-color="#b90000"/></linearGradient></defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<circle cx="250" cy="430" r="125" fill="#080808" stroke="#f5f5f5" stroke-width="16"/><circle cx="250" cy="430" r="38" fill="#e60000"/>
+<circle cx="750" cy="430" r="125" fill="#080808" stroke="#f5f5f5" stroke-width="16"/><circle cx="750" cy="430" r="38" fill="#e60000"/>
+<path d="M250 430 L410 285 L500 430 L250 430 L560 315 L750 430" fill="none" stroke="url(#bikeRed)" stroke-width="30"/>
+<path d="M250 430 L410 285 L500 430 L250 430 M500 430 L560 315 L750 430" fill="none" stroke="#f5f5f5" stroke-width="7"/>
+<path d="M410 285 L385 245" fill="none" stroke="#f5f5f5" stroke-width="14"/>
+<path d="M350 240 Q390 220 435 235 L455 250 L375 260 Z" fill="#111" stroke="#f5f5f5" stroke-width="8"/>
+<path d="M560 315 L585 250 L650 235 M625 235 L690 235 M680 235 L700 260" fill="none" stroke="#f5f5f5" stroke-width="14"/>
+<circle cx="500" cy="430" r="24" fill="#111" stroke="#f5f5f5" stroke-width="8"/>
+<path d="M500 430 L535 465 M500 430 L465 395 M530 465 L565 465 M445 395 L480 395" fill="none" stroke="#f5f5f5" stroke-width="12"/>
+<path d="M560 315 L700 430 M580 305 L720 430" fill="none" stroke="#f5f5f5" stroke-width="12"/>
+<path d="M270 410 L405 290 L480 410 M575 320 L720 410" fill="none" stroke="#e60000" stroke-width="10"/>
+<circle cx="250" cy="430" r="15" fill="#fff"/><circle cx="750" cy="430" r="15" fill="#fff"/>
+</g></svg>

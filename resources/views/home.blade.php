@@ -6,12 +6,13 @@
 <section class="hero">
     <div class="container hero-grid">
         <div>
-            <div class="eyebrow">Motorbike Review Community</div>
+            <div class="eyebrow">Bike Review Community</div>
             <h1>Where Precision Meets Pure Power.</h1>
-            <p>Real riders. Real bikes. Post your motorcycle ownership story with engine specs, photos, and honest ratings.</p>
+            <p>Real riders. Real machines. Discover motorcycles, scooters, and bicycles with honest ownership reviews.</p>
             <div style="display:flex;gap:.7rem;flex-wrap:wrap;">
-                <a class="btn btn-primary" href="{{ route('reviews.index') }}">Explore Now</a>
-                <a class="btn btn-ghost" href="{{ auth()->check() ? route('reviews.create') : route('register') }}">Post Your Bike</a>
+                <a class="btn btn-primary" href="{{ route('bikes.index') }}">Explore Bikes</a>
+                <a class="btn btn-ghost" href="{{ $compareUrl }}">Compare Top Bikes</a>
+                <a class="btn btn-ghost" href="{{ auth()->check() ? route('reviews.create') : route('register') }}">Write a Review</a>
             </div>
         </div>
         <div class="hero-visual">
@@ -74,9 +75,23 @@
     </div>
 </section>
 
+@if ($featured->isNotEmpty())
+<section class="section" style="padding-top:0;">
+    <div class="container">
+        <h2 class="section-title">Featured Motorcycles</h2>
+        <p class="section-sub">Highest-rated rider reviews right now.</p>
+        <div class="bike-grid">
+            @foreach ($featured as $review)
+                @include('partials.bike-card', ['review' => $review])
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 <section class="section" style="padding-top:0;" id="top-rides">
     <div class="container">
-        <h2 class="section-title">Top Features. Top Rides.</h2>
+        <h2 class="section-title">Latest Rider Reviews</h2>
         <p class="section-sub">Browse published motorbike reviews from the community.</p>
 
         <div class="filters">
