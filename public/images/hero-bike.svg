@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff1717"/>
+      <stop offset="1" stop-color="#b90000"/>
+    </linearGradient>
+  </defs>
+  <!-- Transparent background: scalable motorcycle mark -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Wheels -->
+    <g>
+      <circle cx="260" cy="500" r="125" fill="#090909" stroke="#f4f4f4" stroke-width="17"/>
+      <circle cx="260" cy="500" r="48" fill="#e60000"/>
+      <circle cx="940" cy="500" r="125" fill="#090909" stroke="#f4f4f4" stroke-width="17"/>
+      <circle cx="940" cy="500" r="48" fill="#e60000"/>
+    </g>
+    <!-- Body silhouette -->
+    <path d="M165 425 L265 300 L420 300 L485 365 L640 365 L725 420
+             L820 420 L850 445 L865 485 L830 535 L750 570
+             L405 570 L335 570 L205 570 L155 540 L135 495 Z"
+          fill="url(#red)" stroke="#ffbaba" stroke-width="7"/>
+    <!-- Rear seat / tail -->
+    <path d="M170 420 L245 360 L405 360 L455 395 L365 420 Z"
+          fill="#080808" stroke="#f5f5f5" stroke-width="7"/>
+    <path d="M185 420 L280 385 L400 385 L440 410 L355 430 Z" fill="#e60000"/>
+    <!-- Tank and front fairing -->
+    <path d="M430 365 L505 300 L655 300 L700 350 L790 350
+             L830 400 L790 430 L665 430 L580 485 L450 485
+             L380 430 Z" fill="url(#red)" stroke="#f5f5f5" stroke-width="7"/>
+    <path d="M515 310 L645 310 L685 360 L610 380 L500 365 Z" fill="#e60000"/>
+    <!-- Lower fairing -->
+    <path d="M470 430 L615 430 L700 385 L745 395 L665 505 L520 520 L430 490 Z"
+          fill="#b90000" stroke="#f5f5f5" stroke-width="6"/>
+    <!-- Frame / engine -->
+    <path d="M435 425 L510 490 L620 490 L665 445" fill="none" stroke="#f4f4f4" stroke-width="12"/>
+    <circle cx="570" cy="465" r="56" fill="#111" stroke="#f4f4f4" stroke-width="12"/>
+    <circle cx="570" cy="465" r="24" fill="#e60000"/>
+    <!-- Exhaust -->
+    <path d="M365 495 L435 520 L505 520" fill="none" stroke="#f4f4f4" stroke-width="18"/>
+    <path d="M375 495 L440 515 L500 515" fill="none" stroke="#151515" stroke-width="11"/>
+    <!-- Fork and front wheel details -->
+    <path d="M770 400 L855 485" fill="none" stroke="#f4f4f4" stroke-width="14"/>
+    <path d="M790 385 L885 485" fill="none" stroke="#e60000" stroke-width="9"/>
+    <!-- Handlebar -->
+    <path d="M735 300 L815 270 L900 300" fill="none" stroke="#f4f4f4" stroke-width="13"/>
+    <path d="M815 270 L855 365" fill="none" stroke="#f4f4f4" stroke-width="13"/>
+    <rect x="710" y="286" width="90" height="28" rx="13" fill="#171717" stroke="#f4f4f4" stroke-width="4"/>
+    <!-- Headlight -->
+    <ellipse cx="805" cy="395" rx="43" ry="20" transform="rotate(25 805 395)" fill="#111" stroke="#f4f4f4" stroke-width="7"/>
+    <!-- Accent lines -->
+    <path d="M500 390 L650 390 L720 470" fill="none" stroke="#fff" stroke-width="12"/>
+    <path d="M200 420 L285 420" fill="none" stroke="#ffbaba" stroke-width="10"/>
+  </g>
+</svg>

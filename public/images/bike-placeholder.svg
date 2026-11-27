@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#15151a"/>
+  <path d="M120 270c0-28 22-50 50-50h18l24-70h70l20 45h55l18 25h34c28 0 50 22 50 50s-22 50-50 50H170c-28 0-50-22-50-50z" fill="#2a2a32" stroke="#e10600" stroke-width="4"/>
+  <circle cx="190" cy="270" r="42" stroke="#e10600" stroke-width="8" fill="#0b0b0d"/>
+  <circle cx="430" cy="270" r="42" stroke="#e10600" stroke-width="8" fill="#0b0b0d"/>
+  <path d="M250 220h70l30 50" stroke="#f5f5f7" stroke-width="6" stroke-linecap="round"/>
+  <path d="M320 170h55l20 50" stroke="#f5f5f7" stroke-width="6" stroke-linecap="round"/>
+  <text x="320" y="80" text-anchor="middle" fill="#a8a8b3" font-family="Arial, sans-serif" font-size="22" font-weight="700">BIKENIX RIDE</text>
+</svg>
