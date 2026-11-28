@@ -6,6 +6,7 @@ use App\Models\BikeReview;
 use App\Models\Favorite;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class FavoriteController extends Controller
@@ -34,6 +35,7 @@ class FavoriteController extends Controller
 
         if ($existing) {
             $existing->delete();
+            $this->forgetRecommendationCache($request->user()->id);
 
             return back()->with('success', 'Removed from favorites.');
         }
@@ -43,6 +45,14 @@ class FavoriteController extends Controller
             'bike_review_id' => $review->id,
         ]);
 
+        $this->forgetRecommendationCache($request->user()->id);
+
         return back()->with('success', 'Saved to favorites.');
+    }
+
+    protected function forgetRecommendationCache(int $userId): void
+    {
+        $key = 'ai.recs.version.'.$userId;
+        Cache::forever($key, ((int) Cache::get($key, 1)) + 1);
     }
 }

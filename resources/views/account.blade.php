@@ -22,6 +22,27 @@
 
 <section class="section" style="padding-top:0;">
     <div class="container stack">
+        @if ($recommended->isNotEmpty())
+            <div id="ai-picks">
+                <div style="display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem;">
+                    <div>
+                        <h2 class="section-title" style="margin:0;">AI Picks for Your Garage</h2>
+                        <p class="muted" style="margin:.35rem 0 0;">Based on bikes you saved and reviews you published.</p>
+                    </div>
+                    <a class="btn btn-ghost btn-sm" href="{{ route('recommendations.index') }}">Tune recommendations</a>
+                </div>
+                <div class="bike-grid">
+                    @foreach ($recommended as $review)
+                        @include('partials.bike-card', [
+                            'review' => $review,
+                            'aiReasons' => $review->ai_reasons ?? [],
+                            'aiScore' => $review->ai_score ?? null,
+                        ])
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
         <div id="favorites">
             <div style="display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem;">
                 <div>

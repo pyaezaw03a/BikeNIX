@@ -6,7 +6,7 @@
 <div class="container page-hero">
     <div class="eyebrow">Side by side</div>
     <h1>Compare Bikes</h1>
-    <p class="muted">Compare up to 3 motorcycles — specs, price, and rider ratings.</p>
+    <p class="muted">Compare up to 3 different motorcycles — specs, price, and rider ratings.</p>
 </div>
 
 <section class="section" style="padding-top:0;">
@@ -14,13 +14,16 @@
         @error('compare')
             <div class="flash">{{ $message }}</div>
         @enderror
+        @if (session('success'))
+            <div class="flash" style="border-color:rgba(46,160,67,.45);">{{ session('success') }}</div>
+        @endif
 
-        <form class="panel compare-picker" method="GET" action="{{ route('compare.index') }}">
+        <form class="panel compare-picker" method="GET" action="{{ route('compare.index') }}" data-compare-form>
             <div class="form-grid">
                 @for ($i = 0; $i < 3; $i++)
                     <div class="field">
                         <label>Bike {{ $i + 1 }}{{ $i === 0 ? ' *' : '' }}</label>
-                        <select name="pick[]">
+                        <select name="pick[]" data-compare-select>
                             <option value="">Select a bike</option>
                             @foreach ($catalog as $bike)
                                 <option value="{{ $bike->id }}" @selected(($ids[$i] ?? null) == $bike->id)>
@@ -31,8 +34,9 @@
                     </div>
                 @endfor
             </div>
+            <p class="muted" data-compare-hint style="margin:.85rem 0 0;display:none;color:#ffb4b0;"></p>
             <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap;">
-                <button class="btn btn-primary" type="submit" onclick="this.form.bikes && this.form.bikes.remove();">Compare</button>
+                <button class="btn btn-primary" type="submit">Compare</button>
                 <a class="btn btn-ghost" href="{{ route('compare.index') }}">Clear</a>
             </div>
         </form>
@@ -95,7 +99,7 @@
             </div>
         @else
             <div class="panel" style="margin-top:1.2rem;">
-                <p class="muted" style="margin:0;">Pick bikes above, or tap <strong>Compare</strong> on any bike card.</p>
+                <p class="muted" style="margin:0;">Pick different bikes above, or tap <strong>Compare</strong> on any bike card.</p>
             </div>
         @endif
     </div>
@@ -104,15 +108,61 @@
 
 @push('scripts')
 <script>
-document.querySelector('.compare-picker')?.addEventListener('submit', function (e) {
-    e.preventDefault();
-    const picks = [...this.querySelectorAll('select[name="pick[]"]')]
-        .map(s => s.value)
-        .filter(Boolean);
-    const unique = [...new Set(picks)].slice(0, 3);
-    const url = new URL(this.action);
-    if (unique.length) url.searchParams.set('bikes', unique.join(','));
-    window.location = url.toString();
-});
+(function () {
+    const form = document.querySelector('[data-compare-form]');
+    if (!form) return;
+
+    const selects = [...form.querySelectorAll('[data-compare-select]')];
+    const hint = form.querySelector('[data-compare-hint]');
+
+    function selectedValues(except) {
+        return selects
+            .filter((el) => el !== except)
+            .map((el) => el.value)
+            .filter(Boolean);
+    }
+
+    function syncDisabledOptions() {
+        selects.forEach((select) => {
+            const taken = new Set(selectedValues(select));
+            [...select.options].forEach((option) => {
+                if (!option.value) {
+                    option.disabled = false;
+                    return;
+                }
+                option.disabled = taken.has(option.value) && option.value !== select.value;
+            });
+        });
+    }
+
+    selects.forEach((select) => {
+        select.addEventListener('change', () => {
+            if (hint) {
+                hint.style.display = 'none';
+                hint.textContent = '';
+            }
+            syncDisabledOptions();
+        });
+    });
+    syncDisabledOptions();
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const picks = selects.map((s) => s.value).filter(Boolean);
+        const unique = [...new Set(picks)];
+
+        if (picks.length !== unique.length) {
+            if (hint) {
+                hint.textContent = 'You already selected that bike. Choose a different one.';
+                hint.style.display = 'block';
+            }
+            return;
+        }
+
+        const url = new URL(form.action);
+        if (unique.length) url.searchParams.set('bikes', unique.slice(0, 3).join(','));
+        window.location = url.toString();
+    });
+})();
 </script>
 @endpush

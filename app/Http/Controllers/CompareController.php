@@ -9,14 +9,22 @@ use Illuminate\View\View;
 
 class CompareController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
-        $ids = collect(explode(',', (string) $request->query('bikes', '')))
+        $rawIds = collect(explode(',', (string) $request->query('bikes', '')))
             ->map(fn ($id) => (int) trim($id))
             ->filter(fn ($id) => $id > 0)
-            ->unique()
-            ->take(3)
             ->values();
+
+        $duplicateAttempt = $rawIds->count() !== $rawIds->unique()->count();
+
+        $ids = $rawIds->unique()->take(3)->values();
+
+        if ($duplicateAttempt) {
+            return redirect()
+                ->route('compare.index', $ids->isNotEmpty() ? ['bikes' => $ids->implode(',')] : [])
+                ->withErrors(['compare' => 'You already added that bike. Pick a different one to compare.']);
+        }
 
         $selected = $ids->isEmpty()
             ? collect()
@@ -60,18 +68,30 @@ class CompareController extends Controller
             ->unique()
             ->values();
 
-        if (! $ids->contains($review->id)) {
-            if ($ids->count() >= 3) {
-                return redirect()
-                    ->route('compare.index', ['bikes' => $ids->implode(',')])
-                    ->withErrors(['compare' => 'You can compare up to 3 bikes. Remove one first.']);
-            }
-            $ids->push($review->id);
+        // Also merge any bikes already in the query string so card clicks stay in sync.
+        $queryIds = collect(explode(',', (string) $request->query('bikes', '')))
+            ->map(fn ($id) => (int) trim($id))
+            ->filter(fn ($id) => $id > 0);
+        $ids = $ids->merge($queryIds)->unique()->values();
+
+        if ($ids->contains($review->id)) {
+            return redirect()
+                ->route('compare.index', ['bikes' => $ids->implode(',')])
+                ->withErrors(['compare' => 'You already added that bike. Pick a different one to compare.']);
         }
 
+        if ($ids->count() >= 3) {
+            return redirect()
+                ->route('compare.index', ['bikes' => $ids->implode(',')])
+                ->withErrors(['compare' => 'You can compare up to 3 bikes. Remove one first.']);
+        }
+
+        $ids->push($review->id);
         $request->session()->put('compare_ids', $ids->implode(','));
 
-        return redirect()->route('compare.index', ['bikes' => $ids->implode(',')]);
+        return redirect()
+            ->route('compare.index', ['bikes' => $ids->implode(',')])
+            ->with('success', $review->bike_name.' added to compare.');
     }
 
     public function clear(Request $request): RedirectResponse

@@ -1,6 +1,9 @@
 <article class="bike-card">
     <div class="bike-media media-frame">
         <span class="bike-badge">{{ $review->categoryLabel() }}</span>
+        @if (!empty($aiScore ?? null))
+            <span class="bike-ai-badge">AI {{ number_format(min(99, max(55, ($aiScore ?? 0) * 28)), 0) }}% match</span>
+        @endif
         <img src="{{ $review->displayImage() }}" alt="{{ $review->bike_name }}" loading="lazy">
     </div>
     <div class="bike-body">
@@ -9,6 +12,13 @@
             <div class="bike-price">{{ $review->formattedPrice() }} · {{ number_format($review->rating, 1) }}/5</div>
             @if ($review->brand)
                 <div class="muted" style="font-size:.82rem;">{{ $review->brand }}</div>
+            @endif
+            @if (!empty($aiReasons ?? []))
+                <div class="ai-reason-list">
+                    @foreach (array_slice($aiReasons ?? [], 0, 2) as $reason)
+                        <span>{{ $reason }}</span>
+                    @endforeach
+                </div>
             @endif
         </div>
         <div class="bike-specs">

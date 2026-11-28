@@ -80,12 +80,22 @@
 
         @if ($related->isNotEmpty())
             <div class="panel">
-                <h3 style="margin-top:0;">More {{ $review->categoryLabel() }}s</h3>
+                <h3 style="margin-top:0;">AI Similar Rides</h3>
+                <p class="muted" style="margin:0 0 .8rem;font-size:.88rem;">Matched on category, specs, and ride character.</p>
                 <div class="stack">
                     @foreach ($related as $item)
-                        <a href="{{ route('reviews.show', $item->slug) }}" style="display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.7rem;">
-                            <strong>{{ $item->bike_name }}</strong>
-                            <span class="muted">{{ number_format($item->rating, 1) }}/5</span>
+                        <a href="{{ route('reviews.show', $item->slug) }}" style="display:block;border-bottom:1px solid var(--line);padding-bottom:.7rem;">
+                            <div style="display:flex;justify-content:space-between;gap:1rem;">
+                                <strong>{{ $item->bike_name }}</strong>
+                                <span class="muted">{{ number_format($item->rating, 1) }}/5</span>
+                            </div>
+                            @if (!empty($item->ai_reasons))
+                                <div class="ai-reason-list" style="margin-top:.35rem;">
+                                    @foreach (array_slice($item->ai_reasons, 0, 2) as $reason)
+                                        <span>{{ $reason }}</span>
+                                    @endforeach
+                                </div>
+                            @endif
                         </a>
                     @endforeach
                 </div>

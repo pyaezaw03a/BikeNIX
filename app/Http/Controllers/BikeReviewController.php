@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BikeReview;
+use App\Services\RecommendationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -68,16 +69,14 @@ class BikeReviewController extends Controller
         ]);
     }
 
-    public function show(string $slug): View
+    public function show(string $slug, RecommendationService $recommendations): View
     {
         $review = BikeReview::published()->where('slug', $slug)->with('user')->firstOrFail();
 
-        $related = BikeReview::published()
-            ->where('category', $review->category)
-            ->where('id', '!=', $review->id)
-            ->latest()
-            ->take(3)
-            ->get();
+        $related = $recommendations->similarTo(
+            $review,
+            (int) config('ai.limits.similar', 3)
+        );
 
         $isFavorited = auth()->check() && auth()->user()->hasFavorited($review);
 
@@ -166,12 +165,16 @@ class BikeReviewController extends Controller
             ->with('success', 'Submitted! Your bike is pending admin review.');
     }
 
-    public function account(Request $request): View
+    public function account(Request $request, RecommendationService $recommendations): View
     {
         $reviews = BikeReview::where('user_id', $request->user()->id)->latest()->get();
         $favorites = $request->user()->favoriteBikes()->published()->latest('favorites.created_at')->take(6)->get();
         $stories = $request->user()->bikeStories()->latest()->get();
+        $recommended = $recommendations->forUser(
+            $request->user(),
+            (int) config('ai.limits.account', 3)
+        );
 
-        return view('account', compact('reviews', 'favorites', 'stories'));
+        return view('account', compact('reviews', 'favorites', 'stories', 'recommended'));
     }
 }

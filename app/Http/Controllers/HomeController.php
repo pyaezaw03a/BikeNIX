@@ -5,12 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\BikeReview;
 use App\Models\BikeStory;
 use App\Models\User;
+use App\Services\RecommendationService;
 use Carbon\Carbon;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index(): View
+    public function index(RecommendationService $recommendations): View
     {
         $category = request('category');
 
@@ -30,6 +31,11 @@ class HomeController extends Controller
         }
         $reviews = $reviewsQuery->take(6)->get();
 
+        $recommended = $recommendations->forUser(
+            auth()->user(),
+            (int) config('ai.limits.home', 3)
+        );
+
         $publishedCount = BikeReview::published()->count();
         $storyCount = BikeStory::live()->count();
         $motorcyclesTracked = BikeReview::published()
@@ -46,6 +52,7 @@ class HomeController extends Controller
             'featured' => $featured,
             'latest' => $latest,
             'trending' => $trending,
+            'recommended' => $recommended,
             'compareUrl' => $comparePicks->isNotEmpty()
                 ? route('compare.index', ['bikes' => $comparePicks->implode(',')])
                 : route('compare.index'),

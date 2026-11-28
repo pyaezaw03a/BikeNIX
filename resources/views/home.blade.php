@@ -11,6 +11,7 @@
             <p>Real riders. Real machines. Discover motorcycles, scooters, and bicycles with honest ownership reviews.</p>
             <div style="display:flex;gap:.7rem;flex-wrap:wrap;">
                 <a class="btn btn-primary" href="{{ route('bikes.index') }}">Explore Bikes</a>
+                <a class="btn btn-ghost" href="{{ route('recommendations.index') }}">AI Recommendations</a>
                 <a class="btn btn-ghost" href="{{ $compareUrl }}">Compare Top Bikes</a>
                 <a class="btn btn-ghost" href="{{ auth()->check() ? route('reviews.create') : route('register') }}">Write a Review</a>
             </div>
@@ -74,6 +75,35 @@
         </div>
     </div>
 </section>
+
+@if ($recommended->isNotEmpty())
+<section class="section" style="padding-top:0;">
+    <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem;">
+            <div>
+                <h2 class="section-title" style="margin:0;">AI Recommended for You</h2>
+                <p class="section-sub" style="margin:.35rem 0 0;">
+                    @auth
+                        Ranked from your favorites, ownership reviews, and similar riders.
+                    @else
+                        Smart community picks — log in and save bikes to personalize.
+                    @endauth
+                </p>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="{{ route('recommendations.index') }}">Open AI Picks</a>
+        </div>
+        <div class="bike-grid">
+            @foreach ($recommended as $review)
+                @include('partials.bike-card', [
+                    'review' => $review,
+                    'aiReasons' => $review->ai_reasons ?? [],
+                    'aiScore' => $review->ai_score ?? null,
+                ])
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 @if ($featured->isNotEmpty())
 <section class="section" style="padding-top:0;">
