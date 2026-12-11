@@ -61,6 +61,7 @@ bikenix/
   app/Http/Controllers/   Home, Auth, Bike reviews, Admin, Newsletter
   app/Models/             User, BikeReview, NewsletterSubscriber
   database/migrations/    MySQL schema
+  database/bikenix.sql    Full XAMPP database export
   database/seeders/       Sample motorcycle reviews
   resources/views/        Blade UI matching the dark/red design
   public/css/bikenix.css  Brand stylesheet
@@ -71,4 +72,22 @@ bikenix/
 - Review photos are stored under `storage/app/public/bikes` and served via `public/storage`.
 - New posts start as `under_review` until an admin publishes them.
 - Default MySQL credentials match XAMPP (`root` / empty password). Edit `.env` if yours differ.
-# BikeNIX
+
+## Database export
+
+A full dump of the XAMPP MySQL database `bikenix` is stored in `database/bikenix.sql`. It includes the schema and current data (reviews, stories, favorites, users, and newsletter subscribers).
+
+Import into a running XAMPP MySQL:
+
+```bash
+cd /Applications/XAMPP/xamppfiles/htdocs/BikeNIX
+export PATH="/Applications/XAMPP/xamppfiles/bin:$PATH"
+mysql -h 127.0.0.1 -P 3306 -u root < database/bikenix.sql
+```
+
+Create a fresh dump after local data changes:
+
+```bash
+export PATH="/Applications/XAMPP/xamppfiles/bin:$PATH"
+mysqldump -h 127.0.0.1 -P 3306 -u root --single-transaction --skip-routines --databases bikenix > database/bikenix.sql
+```
